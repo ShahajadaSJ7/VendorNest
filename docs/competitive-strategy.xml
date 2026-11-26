@@ -1,0 +1,295 @@
+<answer>
+<competitive_landscape>
+**Scope and method.** I opened about 55 pages and ran about 45 searches, covering competitor sites, pricing pages, terms of service, investor documents, app-store trackers, LinkedIn posts, news and official data. Every number below comes from a cited page. Where a figure was not published, the entry says so. "n/p" means not published.
+
+**Market context (Bangladesh)**
+- The Economic Census 2024 counted 1.17 crore economic units: 56.67% micro, 38.74% cottage and 4.20% small. Dhaka division holds 27.08% of them [31].
+- 98.9% of households have a mobile phone and 72.4% have a smartphone (BBS, Jul–Sep 2025). That leaves roughly a quarter of households with no smartphone, which is the USSD/SMS audience [32].
+- **Banglalink reach:** 38.07M active subscriptions, a 19.9% share (Sep 2026), down from 22.1% in Aug 2024 [21]. AppLink's SMS API reaches only Banglalink subscribers [19]. So SMS alerts sent through AppLink alone would miss about 80% of mobile users.
+- **RMG subcontracting:** subcontracted factories make roughly 10% of RMG exports (BGMEA, Aug 2025) [33]. BKMEA cited about 450 knit subcontractors, and neither association has an accurate count [34]. In Aug 2025 the government decided to extend the 0.3% special cash incentive to exporters who use subcontractors, though the summary still awaited the finance adviser's approval [33].
+- **Public demand in Kajer Dak's verticals:** TenderBazar's live counter (22 Nov 2026) shows 266 live "Office Stationeries/Printing Materials" tenders, 115 "Printing/Packaging/Publication Works" and only 2 "Tailoring/Dress Making" [7].
+
+**Direct competitors**
+
+1. **iVendorz.com (Dhaka). The closest analogue, very new.**
+   - *Positioning:* an "industrial procurement hub." Buyers post a structured RFQ that goes only to licence-verified vendors in matching categories. Quotes line up side by side on one comparative statement. Vendors have "competitive blindness": no vendor sees rivals' names, prices or count [1][2][3].
+   - 17 sectors, including Packaging Materials and Printing [1].
+   - Every RFQ is reviewed by staff before routing. One organisation per trade licence [3].
+   - *Pricing:* free for buyers. "Any vendor fees, if introduced, will be published." No escrow and no payments [3].
+   - *Traction:* n/p. Terms effective 15 Oct 2026 [3].
+   - *Gaps vs Kajer Dak:* nothing on its site mentions SMS, USSD, Bangla or micro-units. It is industrial and web-only.
+   - *Threat:* high on the web buyer side. It has already built the sealed-quote, verified-vendor workflow Kajer Dak plans.
+
+2. **Tender-notice aggregators (Tender Bangladesh, TenderBazar, Alltender, bdtender, Bidorix).** These are the incumbent paid-alert business.
+   - **Tender Bangladesh:**
+     - Free for 90 days, then Basic ৳99 for 7 days, Premium ৳3,000 for 30 days, Gold ৳5,000 for 180 days, Platinum ৳7,500 for 365 days and Titanium ৳12,000 for 730 days [4].
+     - Alerts go out by web, email, SMS, WhatsApp and Facebook, with an AI tender summary and a "Tender Support Expert" [4].
+     - Covers e-GP, newspapers and organisation websites, filtered by category and district [5].
+   - **TenderBazar ("largest tender portal"):**
+     - ৳1,000 + 5% VAT per month, ৳2,700 per quarter, ৳4,800 per half-year, ৳7,800 per year [6].
+     - SMS alert add-on ৳200 per month per number [6].
+     - Live counter: 3,568 new live tenders and 5,495 total published [7].
+   - **Alltender:**
+     - Subscriptions from ৳1,000 + VAT per month up to ৳30,000 for 5 years [8].
+     - **Buyer-side publishing: ৳6,000 per tender notice,** sold as "very low cost compared to the newspaper" [8].
+   - **bdtender:** web, email and SMS alerts. Buyers can advertise tenders. Payment by bank, bKash or card. 7-day free trial [9].
+   - **Bidorix:**
+     - Searches every live e-GP tender, adds Chrome tools that fill BOQs, guides for 30 e-GP standard tender documents, a community Q&amp;A and paid "professional assistance" with bids [10].
+     - Also sells an e-GP renewal guide [11].
+   - *Gaps vs Kajer Dak:* these sites push notices one way. None lets you bid on the platform, and none has a USSD channel, private B2B tenders, ratings or verification.
+   - *Threat:* medium. They already own the "paid tender alert" habit and price point, with SMS as a ৳200/month add-on.
+
+3. **Government e-GP (eprocure.gov.bd, run by BPPA).** The mandatory public channel.
+   - *Fees:*
+     - National tenderer registration Tk 5,000 and annual renewal Tk 2,000. International tenderers pay Tk 12,000 and Tk 5,000 [12][13].
+     - Tender document fees are set automatically by estimated cost, from Tk 500 (up to Tk 10 lakh) to Tk 10,000 (Aug 2025 revision) [13].
+     - Registration needs a bank payment plus documents attested by a Class-I officer and posted to BPPA [14].
+   - *Traction:*
+     - 143,374 registered tenderers (Nov 2025), up from 120,777 a year earlier [15].
+     - Cumulative tenders passed 10 lakh, with a record 20,000 tenders in Nov 2025 [15].
+     - 200–300 new registrations a day after PPR 2025 made e-GP mandatory on 28 Sep 2025 [15].
+     - Public procurement is about $30B a year [15].
+   - *Recent moves:*
+     - Dec 2025–Mar 2026 release: individual consultants are exempt from fees [13].
+     - Online payment via AChallan [13].
+   - *Threat to Kajer Dak:* low as a direct rival, because it only carries public tenders. It is high as a habit-former: 143k SMEs already know sealed e-bidding.
+   - *Opportunity:* e-GP registration and bid-prep is a paid pain point, which Bidorix already monetises.
+
+4. **RMG and vertical B2B sourcing platforms (Threadwel, Sopra, Fabric Lagbe, ProQ).**
+   - **Threadwel (Uttara):**
+     - RFQ → quotes → automatic bid comparison → auto-generated PO, PI and bank documents → order tracking, for garments, knitting, dyeing, accessories, printing and embroidery [16].
+     - A buyer/seller mode toggle, like Kajer Dak's dual-role account [16].
+     - Shows counters of 222+, 137+ and 90+. The labels (companies, RFQs, quotes, orders) are misaligned on the page, so which number is which is unclear [16].
+     - Activation is through a payment gateway or a code. Prices n/p [16].
+   - **Sopra:**
+     - Factory-to-factory subcontracting and idle-capacity marketplace [17].
+     - "33 factories are already on board" (LinkedIn post, around Jan 2026) [17].
+     - Pricing n/p.
+   - **Fabric Lagbe:**
+     - Textile/RMG buy-sell app, including placing work orders with factories [18].
+     - Paid Platinum, Gold and "Super Saver (buyer)" packages valid 365 days. Prices n/p on the FAQ [18].
+   - **ProQ:**
+     - Construction and interiors RFQ and negotiation platform, launched Aug 2026 [35].
+     - Neutral third party: "We do not sell products, set prices, or take responsibility for delivery." Vendors are vetted, and buyer protection and dispute support are offered [35][36].
+     - Pricing n/p.
+   - *Gaps vs Kajer Dak:* all of these are smartphone or web only. None mentions SMS or USSD for button-phone micro-suppliers.
+   - *Threat:* medium in apparel. Sopra and Threadwel target the same RMG-overflow demand.
+
+5. **Informal channels: Facebook pages and groups, LinkedIn posts, phone and WhatsApp.** This is the real incumbent.
+   - Over 5 lakh Bangladeshi business pages on Facebook. 2–2.5 lakh are run by F-commerce entrepreneurs, about 60,000 of them with regular sales (e-CAB) [37].
+   - Narayanganj knit units post "looking for sub-contract order" on LinkedIn with a phone number [38].
+   - ProQ says construction procurement "still runs on phone calls and WhatsApp" [35].
+   - *Pricing:* free.
+   - *Threat:* highest. Kajer Dak must be easier than a Facebook post, which it can only be through SMS and USSD for people without data.
+
+**Adjacent-space disruptors and models to learn from**
+
+6. **IndiaMART (India). The lead-subscription model; not active in Bangladesh, no BD presence found.**
+   - *Pricing:*
+     - Mini Dynamic Catalog ₹40,000/year for "10 weekly + 1 daily bonus" BuyLeads, stated cost per lead Rs 40 [22][23].
+     - TrustSEAL Pro (verified badge) ₹60,000/year. Maximiser Pro ₹85,000/year [24].
+     - A real 2025 proposal shows MDC discounted to ₹28,000 + GST [25].
+   - *Traction:* 222,000 paying suppliers and ₹406 crore consolidated collections in Q2 FY26 [26].
+   - *Moves:*
+     - Acquired accounting software Busy for ₹500 crore, which is buyer and seller SaaS lock-in [27].
+     - HDFC Securities flags rising churn. Silver suppliers get 7–10 RFQs a week, Platinum 30–100 [28].
+   - *Lesson:* charge for a **guaranteed quota of qualified leads plus a paid verification badge**, not per action.
+
+7. **Telco carrier billing and paid-alert analogues.**
+   - **Banglalink AppLink:**
+     - Free to build. Banglalink bills subscribers and shares revenue [19][20].
+     - The public calculator example: 5,000 subscribers × ৳2/day → ৳150,000/month at a 50% share. The page notes the share varies by agreement [20].
+   - **Robi bdapps:**
+     - "Alert" template ৳30 monthly or ৳2 per SMS. CaaS ৳1–50 [29].
+     - Developer revenue share "50% to 90%" after monthly reconciliation [29].
+     - This is the second-operator route to the roughly 30.9% Robi/Airtel base.
+   - **Bulk SMS aggregator (Alpha SMS):** ৳0.31–0.40 per non-masking SMS across operators, and ৳0.55–0.64 masked [30].
+   - **Tender Match Kenya:**
+     - Filtered e-GP alerts on WhatsApp and email for KES 500/month, plus a free WhatsApp community [39].
+     - **A one-time KES 500 fee to prepare a business's AGPO eligibility certificate** [39].
+     - It shows a paid-alert plus compliance-service bundle in a peer market.
+
+8. **B2B commerce and embedded-finance players (asset-heavy cautionary tales and finance models).**
+   - **ShopUp/Mokam:**
+     - Merged with Saudi Sary into SILQ (Apr 2025) with a $110M equity and debt round led by Sanabil (PIF) and Valar. It also created SILQ Financial for SME lending [40][41].
+     - Earlier $6.5M debt from Saison (Aug 2024) [42].
+     - The current Mokam dealer app has 11,591 downloads [43].
+   - **PriyoShop:**
+     - About 2 lakh active retailers. Claims operating profitability in May 2025.
+     - Embedded credit via BRAC Bank Shafollo (Jun 2025), a LankaBangla-Mastercard CMSME card (Sep 2024) and AI credit scoring with Community Bank [44].
+   - **Sindabad:**
+     - 500 corporate and 15,000 SME customers (Jan 2021) [45].
+     - $4.15M Series A (2019) [46].
+     - No later round confirmed.
+   - **City Bank and bKash nano-loans:** Tk 500–50,000 collateral-free loans, over Tk 50bn disbursed to 1.9M customers (Dec 2025) [47].
+   - **Africa:** Twiga Foods (raised over $185M) entered statutory administration in Aug 2026 after heavy logistics commitments [48]. MaxAB-Wasoko merged defensively and bought asset-light Fatura [49].
+   - *Lesson:* stay asset-light and let partners carry inventory and credit risk.
+
+9. **Global freelance marketplaces: fee benchmarks only.**
+   - Upwork charges freelancers 0–15% per contract, with a *reduced* fee on "Direct Contracts" for clients the freelancer brings [50].
+   - Fiverr's seller commission is 20%. This figure comes from a third-party calculator and Fiverr's own guide [51].
+   - Both depend on on-platform payment. Kajer Dak's off-platform design rules out commission, which is why the subscription and lead-based levers below matter.
+
+**Not verified or dropped:**
+- No Bangladesh-specific use of SAP Ariba, Coupa, Zycus or Procol by SMEs was found. They are enterprise tools and not relevant at this stage.
+- TendersInfo and TenderTiger serve India and the world. Their prices appeared only in search snippets and were not verified on their own pages, so they are excluded.
+- Merchant Bay now runs its own knitwear manufacturing ($12M+ value sourced) rather than an open marketplace [52].
+- No public member counts were found for Bangladeshi B2B sourcing Facebook groups.
+</competitive_landscape>
+
+<opportunity_gaps>
+How Kajer Dak's current plan compares with competitors:
+- **Ahead on:** USSD and SMS for button phones, private B2B tenders, sealed OTP-signed bids, dual-role accounts and completion ratings.
+- **Behind on:**
+  - Reach is Banglalink-only, about 20% of users.
+  - No buyer-side revenue, while Alltender charges ৳6,000 per notice.
+  - Buyers get no workflow or documents, while Threadwel auto-generates POs and PIs and iVendorz has comparative statements.
+  - No verification tiers, while IndiaMART sells TrustSEAL.
+  - No finance partners, while PriyoShop and SILQ have them.
+  - No referral mechanics.
+- **Per-bid fees:** risky. Rivals all keep vendor actions free (iVendorz, Threadwel) or sell alerts in bulk (aggregators).
+
+Untapped levers (none of these is in the current plan):
+
+1. **Multi-operator reach stack.** Add Robi bdapps (Alert ৳30/month or ৳2/SMS, 50–90% share) next to AppLink, plus a bulk-SMS fallback at ৳0.31–0.40 per non-masked SMS for Grameenphone and others, plus WhatsApp for smartphone users.
+   - *Why:* AppLink alone reaches 19.9% of subscriptions [21][19][29][30].
+   - *Unit economics (illustrative arithmetic from cited rates, not a forecast):* 20 Bangla single-segment alerts a month to a non-Banglalink seller costs about ৳6–8 in SMS. If that seller pays a ৳99–200/month plan by bKash (1.35% settlement charge [53]), gross margin stays above 90%.
+
+2. **Buyer-side paid publishing ("reach N verified suppliers in 24h").** Keep it free for the first ~20 anchor buyers. Then charge corporates, NGOs and factories per private tender or by monthly seat.
+   - *Benchmarks:* Alltender ৳6,000 per tender notice [8]. Government newspaper ads at Prothom Alo's DFP rate were Tk 900 per column-inch, and the government reportedly planned to double rates in Oct 2025; that is from search results, so treat it as indicative.
+   - This is the side that has budgets and fills the gap left by off-platform payments.
+
+3. **Lead-quota seller tiers and a paid verification badge (the IndiaMART model).** Replace the per-bid CaaS fee with three tiers:
+   - **Free:** 2 matched tenders a week, bid by USSD.
+   - **Paid:** a guaranteed weekly matched-tender quota plus district priority, for example a ৳30 airtime subscription or a ৳200–500/month bKash plan, anchored on the bdapps ৳30 Alert template and TenderBazar's ৳200 SMS add-on.
+   - **"Verified+" badge:** trade-licence check against the official e-Trade License and NCC lookups, plus a field visit [54].
+   - IndiaMART sells TrustSEAL at ₹60,000 against MDC at ₹40,000 [24][22].
+   - Per-bid fees discourage the bidding liquidity a two-sided cold start needs.
+
+4. **Buyer-invites-their-vendors loop, plus "bring your own client" fee waivers.**
+   - Let a buyer upload their existing vendor phone list. Each vendor gets a Bangla SMS invite to bid on that buyer's tender.
+   - Sellers who bring a buyer get fees waived on that buyer's tenders, the same idea as Upwork's reduced Direct Contracts fee [50].
+   - This turns the "buyers' existing vendor networks" problem into the cheapest supply-acquisition channel, at about ৳0.31–0.40 per invite SMS [30].
+
+5. **e-GP on-ramp service: alerts plus registration and bid-prep, for public RFQs in printing and stationery.**
+   - *Pain points:* registration costs Tk 5,000, needs bank payment and documents attested by a Class-I officer and posted to BPPA, and renewal is Tk 2,000 a year [12][14].
+   - *Demand:* 200–300 new e-GP registrations a day after PPR 2025 [15]. 266 live stationery and printing tenders on TenderBazar alone [7].
+   - *Models:* Tender Match Kenya charges KES 500 for certificate filing [39]. Bidorix sells professional bid assistance [10].
+   - A fixed-fee "we register you on e-GP" service paid by bKash creates early cash and trusted sellers. The current plan only seeds public notices for content, not revenue.
+
+6. **RMG subcontract capacity exchange with documented awards (a BKMEA partnership).**
+   - Subcontracting is about 10% of RMG exports, and policy is moving to reward documented subcontracting through the 0.3% incentive passed through exporters [33].
+   - Subcontractors have historically hidden income because the tax treatment is uneven [34].
+   - Kajer Dak's OTP-signed award and completion records can become the audit trail exporters need.
+   - Competitors Sopra (33 factories) and Threadwel are small, so the window is open [17][16].
+
+7. **Embedded working-capital referrals (partner, never lend).**
+   - Pass completed-job history and ratings, with consent, to banks or MFS lenders and take a referral fee. This is the model PriyoShop runs with BRAC Bank and Community Bank [44].
+   - City Bank and bKash nano-loans show the rails exist: Tk 500–50,000, 1.9M borrowers [47].
+   - Twiga and Copia show why Kajer Dak should never hold credit risk itself [48].
+
+8. **Buyer workflow SaaS: comparative statement, PO and work-order PDF, vendor register.**
+   - Threadwel auto-generates POs, PIs and bank letters [16]. iVendorz builds the comparative statement [1].
+   - Sold as a ৳/month team plan to schools, NGOs and factories, it creates switching costs that off-platform payment otherwise lacks. IndiaMART's Busy acquisition follows the same logic [27].
+
+9. **Group or consortium bidding for micro-units.** Let 2–5 small tailoring or printing units bid jointly with one lead. This raises win rates on larger jobs and gives the network a reason to stay on the platform. Benchmark evidence: none found in Bangladesh, so it is untested.
+
+10. **Price-benchmark data product.** Sealed-bid prices by category and district, for example "fair price per 1,000 A4 leaflets in Narayanganj," sold to buyers and NGOs or used as free SEO and PR bait. It needs volume first. No Bangladesh benchmark product was found.
+</opportunity_gaps>
+
+<prioritized_actions>
+**Scoring.** Impact (1–5) = revenue or margin upside. Feasibility (1–5) = time to impact and resource need for a tiny team. Score = Impact × Feasibility. These are judgement scores grounded in the evidence above, not measured values.
+
+| # | Lever | Impact | Feasibility | Score | Rationale | First next step |
+|---|---|---|---|---|---|---|
+| 1 | Multi-operator reach stack (bdapps + bulk-SMS fallback + WhatsApp) | 5 | 4 | **20** | AppLink reaches 19.9% of subscriptions. Without this, about 80% of sellers never get an alert. SMS costs ৳0.31–0.40 each. bdapps uses the same API family. | Register on dev.bdapps.com today and open a ৳1,500 Alpha SMS starter account. Route alerts by number prefix: Banglalink → AppLink, Robi/Airtel → bdapps, others → aggregator. |
+| 2 | Buyer-invites-vendors loop + "bring your client" fee waiver | 4 | 5 | **20** | Turns the incumbent-vendor objection into near-free supply. Every buyer brings 5–20 sellers. Upwork's Direct Contracts is the precedent. | Add a "paste your vendors' numbers" step to the post-tender form. Pilot it with the first 5 of the ~20 hand-onboarded buyers and track invite → USSD join rate. |
+| 3 | Lead-quota seller tiers + paid "Verified+" badge (replaces per-bid fee) | 4 | 5 | **20** | Keeps bidding free, which liquidity needs, and monetises guaranteed matches, as IndiaMART does with 222k payers. Price anchors are ৳30 (bdapps Alert) and ৳200/month (TenderBazar SMS). | Rewrite the pricing page into 3 tiers. Run a 2-week willingness-to-pay test with 30 Narayanganj tailors and printers at ৳30, ৳99 and ৳199. |
+| 4 | Buyer-side paid publishing (per tender or seat) | 4 | 4 | 16 | Buyers have budgets. Alltender gets ৳6,000 per notice. Fixes weak capture from off-platform payment. | Offer anchor buyers 3 free tenders, then a ৳1,500–3,000 "verified-reach" package. Log the conversion. |
+| 5 | e-GP on-ramp (alerts + registration and bid-prep service) | 4 | 4 | 16 | 200–300 new e-GP registrations a day. Tk 5,000 fee plus attestation pain. Fast cash, and builds trusted sellers. | Write a Bangla checklist and a fixed-fee service. Test it with 10 printers already holding trade licences. |
+| 6 | RMG subcontract capacity exchange + BKMEA partnership | 5 | 3 | 15 | About 10% of RMG exports. The policy shift rewards documented subcontracting. Rivals are small (Sopra has 33 factories). | Request a meeting with the BKMEA Narayanganj office and pitch OTP-signed award and completion records as subcontract documentation. |
+| 7 | Buyer workflow SaaS (comparative statement, PO PDF) | 3 | 4 | 12 | Creates lock-in without handling money. Threadwel and iVendorz already do it. | Generate the comparative statement and work-order PDF from data Kajer Dak already has. Charge later. |
+| 8 | Embedded working-capital referrals | 4 | 2 | 8 | High upside (PriyoShop, SILQ), but it needs transaction history and bank partnerships. | After 3 months of completion data, approach bKash/City Bank or BRAC Bank's SME desk with a referral-fee proposal. |
+| 9 | Group / consortium bidding | 3 | 3 | 9 | Lifts micro-unit win rates on bigger jobs. Untested in Bangladesh. | Add a "joint bid" flag and a lead-bidder field. Watch usage. |
+| 10 | Price-benchmark data product | 3 | 2 | 6 | Defensible, but needs bid volume. | Store structured bid data from day 1. Publish a first free index after 200 bids. |
+
+**Top 3 (all score 20):**
+
+1. **Fix reach before anything else: multi-operator stack.**
+   - *Why:* every alert-led growth tactic in the plan (SMS campaigns, cluster onboarding) caps out at about 1 in 5 sellers on AppLink alone [21][19]. The added cost is about ৳0.31–0.40 per SMS [30], and bdapps offers the same carrier billing on Robi's base [29].
+   - Keep AppLink as the hackathon showcase. The competition only requires at least one AppLink API.
+   - *First step this week:* sign up for bdapps and a bulk-SMS starter account, and add prefix-based routing in the Django alert job.
+
+2. **Make buyers recruit supply: vendor-invite loop plus fee waivers.**
+   - *Why:* it solves the cold start and the "buyers have their own vendors" objection together. Sellers arrive pre-matched to a live tender, so the first SMS a seller ever gets is a real job, which is the strongest activation moment.
+   - Precedent: Upwork's reduced Direct Contracts fee [50].
+   - *First step:* add the vendor-list upload to the tender form before the 30 Nov demo, and show it in the video.
+
+3. **Re-price: free bidding, paid quotas and badges, buyer-paid reach.**
+   - *Why:* per-bid fees tax the exact behaviour Kajer Dak needs. IndiaMART earns from quotas and trust badges [22][24]. Bangladeshi users already pay ৳200/month for SMS alerts [6] and ৳30/month airtime alert plans exist [29]. Buyers pay ৳6,000 per notice elsewhere [8].
+   - *First step:* replace "৳[TBD]" in the deck with a 3-tier seller table and a buyer reach package, labelled "pilot prices, to be validated." Then run the 30-supplier willingness-to-pay test in Narayanganj in December.
+
+**What's still unknown:**
+- AppLink's actual revenue share for Kajer Dak (the page says it is set by agreement).
+- iVendorz, Threadwel and Fabric Lagbe pricing and user counts.
+- Willingness to pay among micro-suppliers. No Bangladesh survey was found, so the willingness-to-pay test is essential.
+</prioritized_actions>
+
+<sources>
+1. https://ivendorz.com/
+2. https://ivendorz.com/for-vendors
+3. https://ivendorz.com/terms
+4. https://www.tenderbangladesh.com/price-page
+5. https://www.tenderbangladesh.com/faqs
+6. https://www.tenderbazar.com/Tariff/
+7. https://www.tenderbazar.com/
+8. https://alltender.com/price_and_payment
+9. https://www.bdtender.com/faq (content via search index; direct fetch redirected)
+10. https://www.bidorix.com/
+11. https://www.bidorix.com/egp-renewal-process
+12. https://eprocure.gov.bd/FAQ.jsp
+13. https://www.eprocure.gov.bd/NewFeature.jsp
+14. https://eprocure.gov.bd/RegistrationSteps.jsp
+15. https://www.tbsnews.net/bangladesh/e-gp-system-sees-record-surge-tenders-registrations-bppa-1305721
+16. https://threadwel.com/
+17. https://www.linkedin.com/posts/sopraasia_rmg-subcontracting-readymadegarments-activity-7420075603195871232-XSTc
+18. https://www.fabriclagbe.com/faq
+19. https://dev.applink.com.bd/apis
+20. https://dev.applink.com.bd/pricing
+21. https://telecom.imtiazkarim.com/operators/banglalink/
+22. https://help.indiamart.com/knowledge-base/mdc/
+23. https://corporate.indiamart.com/indiamart-paid-service-mdc/
+24. https://help.indiamart.com/knowledge-base/paid-services-of-indiamart/
+25. https://5.imimg.com/data5/ANDROID/Doc/2025/4/506684743/ZK/VK/LT/226308960/document-3a1000022799.pdf
+26. https://corporate.indiamart.com/2025/10/17/indiamart-intermesh-limited-announces-strong-q2fy26-results-with-12-revenue-growth/
+27. https://corporate.indiamart.com/2022/01/25/indiamart-to-acquire-busy-infotech-for-rs-500-crores/
+28. https://www.hdfcsec.com/hsl.docs/IndiaMart%20-%20Update%20-%20Dec25%20-%20HSIE-202512161649265075274.pdf
+29. https://dev.bdapps.com/pricing.php
+30. https://sms.bd/Pricing/
+31. https://www.tbsnews.net/economy/micro-cottage-industries-lead-50-surge-economic-units-bbs-1404846
+32. https://www.tbsnews.net/bangladesh/989-households-now-use-mobile-phones-bbs-1312771
+33. https://www.tbsnews.net/economy/rmg/apparel-sub-contractors-now-get-pie-export-incentives-1221556
+34. https://www.tbsnews.net/economy/rmg/rmg-subcontractors-hide-wallet-uneven-tax-policy-429566
+35. https://www.thedailystar.net/news/technology/news/bangladeshs-construction-procurement-still-runs-phone-calls-and-whatsapp-startup-wants-change-4250786
+36. https://proq.com.bd/about
+37. https://www.tbsnews.net/economy/facebook-restriction-keeps-f-commerce-entrepreneurs-bay-905416
+38. https://www.linkedin.com/posts/md-asraful-khandaker-596673101_urgently-looking-for-sub-contract-knit-order-activity-6943842658494599168-_Yz- (via search index)
+39. https://tendermatch.octoprograms.com/
+40. https://silq.net/news
+41. https://www.vccircle.com/peakxv-valar-backed-shopup-to-merge-with-sary-pif-s-sanabil-leads-110-mn-funding
+42. http://sangbad24.news/2024/08/20/shopup-funding-story-and-business-model/
+43. https://chrome-stats.com/d/com.shopup.mws
+44. https://futurestartup.com/2025/12/23/how-priyoshop-plans-to-tackle-bangladeshs-msme-credit-gap-through-digital-finance-and-strategic-partnerships/
+45. https://www.tbsnews.net/feature/panorama/we-found-new-door-opening-187957
+46. https://www.thedailystar.net/business/news/sindabadcom-raises-415m-1749943
+47. https://www.tbsnews.net/economy/corporates/city-bank-disburses-over-tk50bn-digital-loans-bkash-1310006
+48. https://techcabal.com/2026/10/26/the-high-cost-of-cutting-out-the-middleman/
+49. https://techcabal.com/2025/05/19/maxab-wasoko-acquires-egypts-fatura/
+50. https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee
+51. https://www.fiverr.com/resources/guides/business/fiverr-vs-freelancer (via search index)
+52. https://www.merchantbay.com/
+53. https://www.bkash.com/en/page/payment-merchant-pn-pra
+54. https://www.etradelicense.gov.bd/ULicVerify
+55. https://en.prothomalo.com/bangladesh/government/0g6m9sh4dj (DFP ad rate; via search index)
+</sources>
+</answer>

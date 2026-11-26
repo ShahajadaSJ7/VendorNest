@@ -1,0 +1,10 @@
+---
+description: Kajer Dak project rules (AppQuest 2.0 B2B tender marketplace, Django + React + Applink)
+alwaysApply: true
+---
+Follow `AGENTS.md` at the repo root (stack, layout, Applink rules, testing, conventions).
+
+- Defaults: think before coding, simplest working change, surgical edits, verify before claiming done.
+- Skills in `.cursor/skills/` are opt-in: load one only when the task matches its trigger in `.agents/SKILLS.md`. Never invoke skills by default on every message.
+- Any change under `telco/` must obey the Applink rules in AGENTS.md (env-only credentials, backend-only calls, USSD sessions in DB/Redis, fast-ack + queue, dedupe by request id, consent + idempotent charging, 70-char Bangla SMS).
+- Do not edit `masterplan*.md` unless asked.

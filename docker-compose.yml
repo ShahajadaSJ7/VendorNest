@@ -1,0 +1,85 @@
+# Host networking: the API, the site and Postgres share the machine's ports
+# (8741, 43123, 54329). That keeps one `docker compose up` working on a VPS
+# and in environments where container-to-container bridge routing is blocked.
+services:
+  db:
+    image: postgres:16-alpine
+    network_mode: host
+    environment:
+      POSTGRES_DB: vendornest
+      POSTGRES_USER: vendornest
+      POSTGRES_PASSWORD: vendornest
+    command: ["postgres", "-c", "port=54329"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 54329 -U vendornest -d vendornest"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    network_mode: host
+    environment:
+      POSTGRES_DB: vendornest
+      POSTGRES_USER: vendornest
+      POSTGRES_PASSWORD: vendornest
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "54329"
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-on-the-vps}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-*}
+      APPLINK_MODE: ${APPLINK_MODE:-mock}
+      APPLINK_APP_ID: ${APPLINK_APP_ID:-APP_DEMO}
+      APPLINK_PASSWORD: ${APPLINK_PASSWORD:-}
+      APPLINK_SMS_SEND_URL: ${APPLINK_SMS_SEND_URL:-}
+      APPLINK_USSD_SEND_URL: ${APPLINK_USSD_SEND_URL:-}
+      APPLINK_SUBSCRIPTION_SEND_URL: ${APPLINK_SUBSCRIPTION_SEND_URL:-}
+      APPLINK_CAAS_DEBIT_URL: ${APPLINK_CAAS_DEBIT_URL:-}
+      APPLINK_CAAS_OTP_VERIFY_URL: ${APPLINK_CAAS_OTP_VERIFY_URL:-}
+      APPLINK_SMS_SOURCE: ${APPLINK_SMS_SOURCE:-}
+      APPLINK_USSD_CODE: "${APPLINK_USSD_CODE:-*141#}"
+      APPLINK_WHITELIST: ${APPLINK_WHITELIST:-}
+      APPLINK_CALLBACK_IPS: ${APPLINK_CALLBACK_IPS:-}
+      DEMO_OTP: ${DEMO_OTP:-123456}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8741/api/health/')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  scheduler:
+    build: ./backend
+    network_mode: host
+    entrypoint: ["./scheduler.sh"]
+    environment:
+      POSTGRES_DB: vendornest
+      POSTGRES_USER: vendornest
+      POSTGRES_PASSWORD: vendornest
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "54329"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-on-the-vps}
+      APPLINK_MODE: ${APPLINK_MODE:-mock}
+      APPLINK_APP_ID: ${APPLINK_APP_ID:-APP_DEMO}
+      APPLINK_PASSWORD: ${APPLINK_PASSWORD:-}
+      APPLINK_USSD_CODE: "${APPLINK_USSD_CODE:-*141#}"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    network_mode: host
+    environment:
+      API_PROXY: http://127.0.0.1:8741
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
