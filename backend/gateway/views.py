@@ -9,8 +9,7 @@ from rest_framework.views import APIView
 
 from accounts.phones import PhoneError, canonical_msisdn, to_tel
 
-from .callbacks import ACK, accept
-from .flow import handle_ussd
+from .callbacks import ACK, accept, ingest
 from .models import SmsMessage, UssdScreen
 
 
@@ -64,13 +63,45 @@ class SimulatorMetaView(APIView):
                 "enabled": True,
                 "mode": settings.APPLINK_MODE,
                 "ussd_code": settings.APPLINK_USSD_CODE,
-                "note": "Mock Applink. Screens are ASCII. Charging never runs inside a USSD session.",
+                "shortcode": settings.APPLINK_SMS_SHORTCODE,
+                "keyword": settings.APPLINK_SMS_KEYWORD,
+                "note": "This handset posts to the same callbacks Applink uses. Charging never runs inside a USSD session.",
             }
         )
 
 
 class SimulatorSmsView(APIView):
     permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        """Handset MO. Same ingest path as POST /api/applink/sms/receive/."""
+        if settings.APPLINK_MODE == "live":
+            return Response({"error": "off", "message": "The simulator is off in live mode."}, status=404)
+        try:
+            phone = canonical_msisdn(request.data.get("phone") or "")
+        except PhoneError as exc:
+            return Response({"error": "phone", "message": str(exc)}, status=400)
+        message = " ".join(str(request.data.get("message") or "").split())
+        if not message:
+            return Response({"error": "message", "message": "Type a message, for example vnest."}, status=400)
+        request_id = uuid.uuid4().hex
+        payload = {
+            "version": "1.0",
+            "applicationId": settings.APPLINK_APP_ID,
+            "sourceAddress": to_tel(phone),
+            "message": message,
+            "requestId": request_id,
+            "encoding": "0",
+        }
+        ack = ingest("sms-mo", payload, sync=True)
+        reply = (
+            SmsMessage.objects.filter(direction="mt", msisdn__in=[phone, to_tel(phone)])
+            .order_by("-id")
+            .values_list("body", flat=True)
+            .first()
+            or ""
+        )
+        return Response({"ack": ack, "request_id": request_id, "reply": reply})
 
     def get(self, request):
         if settings.APPLINK_MODE == "live":
@@ -123,7 +154,7 @@ class SimulatorUssdView(APIView):
             "sourceAddress": to_tel(phone),
             "encoding": "440",
         }
-        handle_ussd(payload)
+        ingest("ussd", payload, sync=True)
         screen = UssdScreen.objects.filter(session_id=session_id).order_by("-id").first()
         return Response(
             {

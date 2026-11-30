@@ -6,8 +6,8 @@ from django.utils import timezone
 
 from billing.models import SellerAccount
 from gateway.models import SmsMessage
-from gateway.sms_text import invite_message
-from marketplace.models import Bid, Invitation, Tender
+from gateway.sms_text import invite_message, welcome_message
+from marketplace.models import Bid, Invitation, Rating, Tender, WorkOrder
 
 User = get_user_model()
 PASSWORD = "demo1234"
@@ -74,8 +74,35 @@ class Command(BaseCommand):
             "basic",
             True,
         )
-        for vendor in (karim, nusrat, hasan):
+        school = _user(
+            "8801911000011",
+            User.Role.BUYER,
+            "Chattogram Coaching",
+            "চট্টগ্রাম কোচিং",
+            "Chattogram",
+            "basic",
+            False,
+            can_buy=True,
+            category="education",
+        )
+        press = _user(
+            "8801911000012",
+            User.Role.VENDOR,
+            "Sylhet Print House",
+            "সিলেট প্রিন্ট হাউস",
+            "Sylhet",
+            "verified",
+            False,
+            can_sell=True,
+            category="printing",
+        )
+        for vendor in (karim, nusrat, hasan, press):
             SellerAccount.objects.get_or_create(user=vendor)
+        SellerAccount.objects.filter(user=karim).update(
+            tier="pro",
+            status="active",
+            applink_subscription_status="REGISTERED",
+        )
 
         rod = _tender(
             code="T104",
@@ -138,7 +165,8 @@ class Command(BaseCommand):
             for vendor in (karim, nusrat, hasan):
                 Invitation.objects.get_or_create(tender=tender, vendor=vendor)
         _demo_sms(cement, (karim, nusrat, hasan))
-        self.stdout.write("Demo ready. Sandbox signing code for every seat: 123456")
+        _history(now, rahim, school, karim, nusrat, hasan, press)
+        self.stdout.write("Demo ready. Password demo1234. Sandbox signing code 123456.")
 
 
 def _user(phone, role, name, name_bn, district, verification, staff, can_buy=False, can_sell=False, category="", referral="", anchor=False):
@@ -219,6 +247,114 @@ def _public_notices(buyer, now):
                 "source_url": url,
             },
         )
+
+
+def _history(now, rahim, school, karim, nusrat, hasan, press):
+    """Past tenders so the desks have months, wins and spend on a fresh database."""
+    stories = [
+        ("H241", rahim, "Lab coats, 400", "tailoring", "Dhaka", 120, karim, 96000, nusrat, 101000, "awarded"),
+        ("H242", rahim, "Report cards, 8000", "printing", "Dhaka", 90, nusrat, 64000, press, 69000, "completed"),
+        ("H243", school, "Answer scripts, 12000", "printing", "Chattogram", 60, press, 88000, nusrat, 91000, "completed"),
+        ("H244", rahim, "Sports kits, 300", "tailoring", "Narayanganj", 35, karim, 150000, hasan, 158000, "awarded"),
+        ("H245", school, "File covers, 5000", "packaging", "Chattogram", 20, hasan, 42000, karim, 45000, "closed"),
+        ("H246", rahim, "Diary notebooks, 1500", "printing", "Dhaka", 5, nusrat, 54000, press, 56000, "open"),
+    ]
+    for code, buyer, title, category, district, days_ago, winner, win_amount, other, other_amount, status in stories:
+        when = now - timedelta(days=days_ago)
+        tender, _ = Tender.objects.get_or_create(
+            code=code,
+            defaults={
+                "buyer": buyer,
+                "title": title,
+                "description": "Seeded history so the desk charts are not empty.",
+                "category": category,
+                "district": district,
+                "quantity": "100",
+                "unit": "lot",
+                "deadline": when + timedelta(days=7),
+                "status": Tender.Status.OPEN,
+                "origin": Tender.Origin.PRIVATE,
+            },
+        )
+        if tender.status in (Tender.Status.AWARDED, Tender.Status.COMPLETED):
+            continue
+        Tender.objects.filter(pk=tender.pk).update(created_at=when, deadline=when + timedelta(days=7))
+        for vendor in (winner, other):
+            Invitation.objects.get_or_create(tender=tender, vendor=vendor)
+        first = _bid(tender, winner, win_amount, 6, Bid.Channel.WEB, when)
+        second = _bid(tender, other, other_amount, 8, Bid.Channel.USSD, when + timedelta(hours=5))
+        if status == "open":
+            Tender.objects.filter(pk=tender.pk).update(
+                status=Tender.Status.OPEN,
+                deadline=now + timedelta(days=6),
+            )
+            continue
+        Tender.objects.filter(pk=tender.pk).update(
+            status=Tender.Status.CLOSED,
+            opened_at=when + timedelta(days=7),
+            deadline=when + timedelta(days=7),
+        )
+        tender.refresh_from_db()
+        if status == "closed":
+            continue
+        order, _ = WorkOrder.objects.get_or_create(
+            tender=tender,
+            defaults={"bid": first, "reference": f"WO-{code}"},
+        )
+        WorkOrder.objects.filter(pk=order.pk).update(awarded_at=when + timedelta(days=8))
+        tender.status = Tender.Status.AWARDED
+        tender.save(update_fields=["status"])
+        if status == "completed":
+            tender.status = Tender.Status.COMPLETED
+            tender.save(update_fields=["status"])
+            order.buyer_confirmed = True
+            order.seller_confirmed = True
+            order.jobs_counted = True
+            order.save(update_fields=["buyer_confirmed", "seller_confirmed", "jobs_counted"])
+            Rating.objects.get_or_create(
+                tender=tender,
+                author=buyer,
+                defaults={"subject": winner, "stars": 5, "comment": "Delivered on the agreed day."},
+            )
+            Rating.objects.get_or_create(
+                tender=tender,
+                author=winner,
+                defaults={"subject": buyer, "stars": 4, "comment": "Clear specification."},
+            )
+            winner.completed_jobs = WorkOrder.objects.filter(bid__vendor=winner, tender__status=Tender.Status.COMPLETED).count()
+            winner.save(update_fields=["completed_jobs"])
+        _ = second
+    welcome = welcome_message("*213*847#", "21213")
+    SmsMessage.objects.get_or_create(
+        demo_key="seed-welcome-rafiq",
+        defaults={
+            "direction": "mt",
+            "msisdn": karim.phone,
+            "body": welcome,
+            "encoding_label": "gsm7",
+            "characters": len(welcome),
+            "parts": 1,
+            "status_code": "S1000",
+            "status_detail": "Success.",
+            "request_id": "seed-welcome-rafiq",
+        },
+    )
+
+
+def _bid(tender, vendor, amount, days, channel, when):
+    bid, _ = Bid.objects.get_or_create(
+        tender=tender,
+        vendor=vendor,
+        defaults={
+            "amount_bdt": amount,
+            "lead_days": days,
+            "channel": channel,
+            "invited": True,
+            "signature_ref": "123456",
+        },
+    )
+    Bid.objects.filter(pk=bid.pk).update(created_at=when, updated_at=when)
+    return bid
 
 
 def _demo_sms(tender, vendors):

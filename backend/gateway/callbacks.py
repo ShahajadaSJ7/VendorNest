@@ -15,6 +15,7 @@ from django.db import IntegrityError, connections, transaction
 from billing.services import note_subscription_notification, passwords_match, settle_from_notification
 
 from .flow import handle_ussd
+from .mo import handle_mo
 from .models import InboundEvent, SmsMessage
 
 log = logging.getLogger("vendornest.callbacks")
@@ -30,6 +31,11 @@ def accept(request, kind: str) -> dict:
         payload = json.loads(request.body.decode("utf-8") or "{}")
     except (json.JSONDecodeError, UnicodeDecodeError):
         return ACK
+    return ingest(kind, payload, sync=settings.APPLINK_EAGER_JOBS)
+
+
+def ingest(kind: str, payload, *, sync: bool = False) -> dict:
+    """Same path the public callbacks use. sync=True runs the worker before returning."""
     if not isinstance(payload, dict):
         return ACK
     if not _application_ok(payload):
@@ -47,7 +53,7 @@ def accept(request, kind: str) -> dict:
             event = InboundEvent.objects.create(dedupe_key=key, kind=kind, payload=stored, status="queued")
     except IntegrityError:
         return ACK
-    if settings.APPLINK_EAGER_JOBS:
+    if sync:
         process_event(event.id)
     else:
         threading.Thread(target=_run, args=(event.id,), daemon=True).start()
@@ -96,11 +102,7 @@ def _sms_mo(payload: dict) -> None:
         status_code="S1000",
         request_id=str(payload.get("requestId") or ""),
     )
-    keyword = message.split(" ")[0].upper() if message else ""
-    if keyword in {"STOP", "UNSUB", "OFF"}:
-        from .client import applink_client
-
-        applink_client().subscription(subscriber_id=source, action="0")
+    handle_mo(message, source)
 
 
 def _sms_dlr(payload: dict) -> None:

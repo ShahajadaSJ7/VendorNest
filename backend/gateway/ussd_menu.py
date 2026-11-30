@@ -6,11 +6,10 @@ from django.conf import settings
 def home_screen() -> str:
     return (
         "VendorNest\n"
-        "1 Open tenders\n"
-        "2 Bid by tender ID\n"
+        "1 Browse tenders\n"
+        "2 Place sealed bid\n"
         "3 My bids\n"
-        "4 My plan\n"
-        "5 Join or profile\n"
+        "4 Subscription\n"
         "0 Exit"
     )
 
@@ -24,6 +23,8 @@ def reduce_menu(*, node: str, payload: dict, message: str, operation: str, viewe
         return _home(text, viewer)
     if node == "list":
         return _list(text, payload, viewer)
+    if node == "code":
+        return _by_code(text, payload, viewer)
     if node == "detail":
         return _detail(text, payload, viewer)
     if node == "amount":
@@ -44,15 +45,27 @@ def reduce_menu(*, node: str, payload: dict, message: str, operation: str, viewe
 
 
 def _home(text: str, viewer: dict) -> dict:
-    if text in ("1", "2"):
+    if text == "1":
         return _cont("list", {}, _list_screen(viewer))
+    if text == "2":
+        return _cont("code", {}, "Tender code:")
     if text == "3":
         return _cont("bids", {}, _bids_screen(viewer))
-    if text in ("4", "5"):
+    if text == "4":
         return _cont("plans", {}, _plans_screen())
     if text == "0":
         return _fin("Thank you.")
     return _cont("home", {}, "Invalid option\n" + home_screen())
+
+
+def _by_code(text: str, payload: dict, viewer: dict) -> dict:
+    if text == "0":
+        return _cont("home", {}, home_screen())
+    wanted = text.strip().upper()
+    for tender in viewer.get("open_tenders") or []:
+        if str(tender["code"]).upper() == wanted:
+            return _cont("amount", {"code": tender["code"]}, f"{tender['code']}\nAmount in BDT:")
+    return _cont("code", payload, "Unknown code.\nTender code:")
 
 
 def _list(text: str, payload: dict, viewer: dict) -> dict:
@@ -190,9 +203,9 @@ def _bids_screen(viewer: dict) -> str:
 def _plans_screen() -> str:
     code = settings.APPLINK_USSD_CODE
     return (
-        "Seller plan\n"
-        "Charged by SMS OTP,\n"
-        f"not in this menu ({code}).\n"
+        "Subscription\n"
+        "SMS alerts for tenders.\n"
+        f"Dial {code}. No charge here.\n"
         "1 Pro BDT 30/mo\n"
         "2 Pro+ BDT 99/mo\n"
         "0 Back"

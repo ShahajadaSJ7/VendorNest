@@ -11,6 +11,7 @@ from common import DomainError
 from gateway.outbound import send_sms
 from gateway.sms_text import invite_message
 
+from .desk import desk_for
 from .models import Bid, Tender
 from .present import bid_payload, tender_payload
 from .services import award, commercial_visible, next_code, open_tender, place_bid, validate_new_tender
@@ -31,6 +32,11 @@ class HealthView(APIView):
                 "simulator": settings.APPLINK_MODE != "live",
             }
         )
+
+
+class DashboardView(APIView):
+    def get(self, request):
+        return Response(desk_for(request.user))
 
 
 class TenderListView(APIView):

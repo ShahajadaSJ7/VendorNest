@@ -49,3 +49,31 @@ def opened_message(code: str) -> str:
 
 def plan_message(label: str, amount: str) -> str:
     return f"VendorNest: {label} BDT {amount}/mo. Confirm on the web. No charge yet."
+
+
+def welcome_message(ussd_code: str, shortcode: str = "21213") -> str:
+    """One GSM-7 part. The provisioned portal text says *213#; this copy says the full code."""
+    body = (
+        f"Welcome to VendrNest! Get SMS alerts for new tenders. "
+        f"Dial {ussd_code} to bid. Send STOP vnest to {shortcode} to stop."
+    )
+    if analyse(body)["encoding"] != "gsm7" or analyse(body)["parts"] != 1:
+        body = f"VendrNest alerts. Dial {ussd_code}. STOP vnest to {shortcode}."
+    return body
+
+
+def stopped_message() -> str:
+    return "VendrNest alerts stopped. Text vnest to 21213 to start again."
+
+
+def tender_digest(codes: list[str]) -> str:
+    from django.conf import settings
+
+    code = settings.APPLINK_USSD_CODE
+    if not codes:
+        body = f"No open tender. Dial {code}."
+    else:
+        body = f"Open: {' '.join(codes)}. Dial {code}."
+    if analyse(body)["parts"] != 1:
+        body = f"Open: {codes[0]}. Dial {code}."
+    return body
