@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { api, clearSession, getToken, storedUser } from "./api";
 import { useLang } from "./i18n";
+import { DeskPage } from "./desk";
 import {
   BidsPage,
   LandingPage,
@@ -42,6 +43,7 @@ export default function App() {
       <header className="top">
         <Link className="brand" to="/">VendorNest</Link>
         <nav className="nav" aria-label="Primary">
+          {user && <NavLink to="/desk">{t("desk")}</NavLink>}
           {user && <NavLink to="/tenders">{t("tenders")}</NavLink>}
           {(user?.can_sell || user?.role === "vendor") && <NavLink to="/bids">{t("bids")}</NavLink>}
           {(user?.can_sell || user?.role === "vendor") && <NavLink to="/plans">{t("plans")}</NavLink>}
@@ -62,6 +64,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage user={user} onUser={setUser} />} />
           <Route path="/sign-in" element={<SignInPage onUser={setUser} />} />
+          <Route path="/desk" element={<Guard user={user}><DeskPage user={user} /></Guard>} />
           <Route path="/tenders" element={<Guard user={user}><TenderListPage user={user} /></Guard>} />
           <Route path="/tenders/new" element={<Guard user={user}><TenderNewPage /></Guard>} />
           <Route path="/tenders/:id" element={<Guard user={user}><TenderDetailPage user={user} /></Guard>} />

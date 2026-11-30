@@ -11,36 +11,54 @@ const SEATS = [
 ];
 
 export function LandingPage({ user, onUser }) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   return (
-    <div className="grid-2">
-      <div className="hero">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1>{t("hero")}</h1>
-        <p className="lead">{t("lead")}</p>
-        <div className="row">
-          {user ? <Link className="btn" to="/tenders">{t("tenders")}</Link> : <Link className="btn" to="/sign-in">{t("signIn")}</Link>}
-          <Link className="btn secondary" to="/simulator">{t("simulator")}</Link>
+    <div className="stack">
+      <div className="landing">
+        <div className="hero">
+          <h1>{t("hero")}</h1>
+          <p className="lead">{t("lead")}</p>
+          <div className="row">
+            {user ? <Link className="btn" to="/desk">{t("desk")}</Link> : <Link className="btn" to="/sign-in">{t("signIn")}</Link>}
+            <Link className="btn secondary" to="/simulator">{t("simulator")}</Link>
+          </div>
+          <ol className="process">
+            <li><h3>{t("step1")}</h3><p>{t("step1b")}</p></li>
+            <li><h3>{t("step2")}</h3><p>{t("step2b")}</p></li>
+            <li><h3>{t("step3")}</h3><p>{t("step3b")}</p></li>
+          </ol>
         </div>
-        <div className="steps">
-          <div className="step"><span className="num">1</span><div><h3>{t("step1")}</h3><p className="quiet">{t("step1b")}</p></div></div>
-          <div className="step"><span className="num">2</span><div><h3>{t("step2")}</h3><p className="quiet">{t("step2b")}</p></div></div>
-          <div className="step"><span className="num">3</span><div><h3>{t("step3")}</h3><p className="quiet">{t("step3b")}</p></div></div>
+        <div className="handset-wrap">
+          <div className="handset" aria-label="USSD menu on a feature phone">
+            <div className="ear" />
+            <div className="lcd" role="img">
+              VendorNest{"\n"}
+              1 Browse tenders{"\n"}
+              2 Place sealed bid{"\n"}
+              3 My bids{"\n"}
+              4 Subscription{"\n"}
+              0 Exit
+            </div>
+            <p className="dial">*213*847#</p>
+          </div>
+          <article className="paper">
+            <p className="small quiet">{t("smsLabel")}</p>
+            <p className="sms" lang="bn">VendorNest: T104 বিড করুন *213*847# কোড দিয়ে।</p>
+            <p className="small quiet">To 21213 · keyword vnest</p>
+          </article>
         </div>
       </div>
-      <div className="stack">
-        <article className="card">
-          <p className="small quiet">{t("smsLabel")}</p>
-          <p className="sms" lang="bn">VendorNest: VN-1042 বিড করুন *141# কোড দিয়ে।</p>
-        </article>
-        <article className="card stack">
+      <section className="seats">
+        <div>
           <h2>{t("demo")}</h2>
-          <p className="small quiet">{t("demoHint")}</p>
+          <p className="quiet">{t("demoHint")}</p>
+        </div>
+        <div className="seat-grid">
           {SEATS.map(([phone, name, role]) => (
-            <SeatButton key={phone} phone={phone} name={lang === "bn" ? name : name} role={role} onUser={onUser} />
+            <SeatButton key={phone} phone={phone} name={name} role={role} onUser={onUser} />
           ))}
-        </article>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -110,6 +128,17 @@ export function SignInPage({ onUser }) {
           }}>Send code</button>
           <button className="btn" type="submit">{t("signIn")}</button>
         </div>
+        <button className="btn secondary" type="button" onClick={async () => {
+          setError("");
+          try {
+            const data = await api("/api/auth/login/", { method: "POST", body: { phone, password: "demo1234" } });
+            setSession(data.token, data.user);
+            onUser(data.user);
+            navigate("/tenders");
+          } catch (err) {
+            setError(err.message);
+          }
+        }}>Continue with password</button>
       </form>
       <div className="stack">
         <h2>{t("demo")}</h2>
@@ -139,7 +168,20 @@ export function TenderListPage({ user }) {
       </div>
       {error && <p className="alert" role="alert">{error}</p>}
       {rows === null && <p>Loading tenders…</p>}
-      {rows?.length === 0 && <p className="card">No tenders yet. Post one and invite vendors by SMS.</p>}
+      {rows?.length === 0 && (user?.can_buy || user?.role === "buyer") && (
+        <div className="empty">
+          <h2>No tenders on this desk</h2>
+          <p>Post a tender and invite suppliers. They receive one Bangla SMS, then bid by dialing *213*847#.</p>
+          <Link className="btn" to="/tenders/new">Post a tender</Link>
+        </div>
+      )}
+      {rows?.length === 0 && !(user?.can_buy || user?.role === "buyer") && (
+        <div className="empty">
+          <h2>No invites yet</h2>
+          <p>When a buyer invites this number, the tender shows up here. You can also dial *213*847# and browse from the handset.</p>
+          <Link className="btn" to="/simulator">Open the phone</Link>
+        </div>
+      )}
       <div className="list">
         {rows?.map((tender) => (
           <Link className="card tender-link" key={tender.id} to={`/tenders/${tender.id}`}>
@@ -454,7 +496,13 @@ export function BidsPage() {
     <div className="stack">
       <h1>My bids</h1>
       {error && <p className="alert" role="alert">{error}</p>}
-      {rows?.length === 0 && <p className="card">You have not bid yet. Open an invite, or dial the USSD simulator.</p>}
+      {rows?.length === 0 && (
+        <div className="empty">
+          <h2>No bids yet</h2>
+          <p>Open an invite on the web, or dial *213*847# and choose Place sealed bid. The amount stays hidden until the deadline.</p>
+          <Link className="btn" to="/simulator">Open the phone</Link>
+        </div>
+      )}
       {rows?.map((bid) => (
         <article className="card" key={bid.id}>
           <div className="spread">
@@ -724,11 +772,13 @@ export function SimulatorPage() {
   const [meta, setMeta] = useState(null);
   const [phone, setPhone] = useState("01911000002");
   const [sessionId, setSessionId] = useState("");
-  const [screen, setScreen] = useState("Dial to start a session.");
+  const [screen, setScreen] = useState("Dial *213*847# to open VendorNest.");
   const [operation, setOperation] = useState("");
   const [draft, setDraft] = useState("");
+  const [smsDraft, setSmsDraft] = useState("vnest");
   const [sms, setSms] = useState([]);
   const [error, setError] = useState("");
+  const [channel, setChannel] = useState("ussd");
 
   async function refreshSms() {
     setSms(await api("/api/simulator/sms/"));
@@ -755,44 +805,106 @@ export function SimulatorPage() {
     }
   }
 
-  if (meta && meta.enabled === false) return <p>The simulator is off when Applink is in live mode.</p>;
+  async function sendSms(event) {
+    event.preventDefault();
+    setError("");
+    try {
+      await api("/api/simulator/sms/", { method: "POST", body: { phone, message: smsDraft } });
+      setSmsDraft("");
+      await refreshSms();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  if (meta && meta.enabled === false) {
+    return (
+      <div className="empty">
+        <h1>The phone is off in live mode</h1>
+        <p>Live SMS and USSD arrive on the callback URLs from Applink. This handset is only for mock and limited mode, so a demo cannot pretend to be the carrier.</p>
+      </div>
+    );
+  }
+  const code = meta?.ussd_code || "*213*847#";
+  const shortcode = meta?.shortcode || "21213";
+  const digits = phone.replace(/\D/g, "").replace(/^0/, "880");
+  const thread = sms
+    .filter((item) => String(item.msisdn).includes(digits))
+    .slice()
+    .reverse()
+    .slice(-3);
   return (
     <div className="stack">
-      <div>
-        <h1>USSD and SMS simulator</h1>
-        <p className="quiet">This is the local handset. It uses the same menu as the Applink callback. Screens are plain ASCII. Dial {meta?.ussd_code || "*141#"} as Rafiq on 01911000002.</p>
+      <div className="spread">
+        <div>
+          <h1>Handset</h1>
+          <p className="quiet">Same handlers as the Applink callbacks. Text {meta?.keyword || "vnest"} to {shortcode}, or dial {code}. Rafiq is 01911000002.</p>
+        </div>
+        <div className="row">
+          <button className={channel === "ussd" ? "btn" : "btn secondary"} type="button" onClick={() => setChannel("ussd")}>USSD</button>
+          <button className={channel === "sms" ? "btn" : "btn secondary"} type="button" onClick={() => setChannel("sms")}>SMS</button>
+        </div>
       </div>
       {error && <p className="alert" role="alert">{error}</p>}
       <div className="sim-grid">
         <div className="stack">
           <div className="field">
-            <label htmlFor="handset">Handset</label>
+            <label htmlFor="handset">Handset number</label>
             <input id="handset" value={phone} onChange={(e) => setPhone(e.target.value)} />
           </div>
-          <div className="phone" aria-label="USSD handset">
-            <div className="screen" role="log">{screen}</div>
-            <div className="keys">
-              {["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((key) => (
-                <button key={key} type="button" aria-label={`Key ${key}`} onClick={() => {
-                  if (!sessionId) { setError("Dial the code first."); return; }
-                  step(key, "mo-cont");
-                }}>{key}</button>
-              ))}
-            </div>
+          <div className="handset live" aria-label="USSD handset">
+            <div className="ear" />
+            {channel === "ussd" ? (
+              <div className="lcd" role="log">{screen}</div>
+            ) : (
+              <div className="lcd thread" role="log">
+                {(thread.length ? thread.slice(0, 4) : [{ id: "empty", body: `Text ${meta?.keyword || "vnest"} to ${shortcode}` }]).map((item) => (
+                  <p key={item.id} className={item.direction === "mo" ? "bubble me" : "bubble"}>{item.body}</p>
+                ))}
+              </div>
+            )}
+            <p className="dial">{channel === "ussd" ? code : shortcode}</p>
+            {channel === "ussd" && (
+              <div className="keys">
+                {["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((key) => (
+                  <button key={key} type="button" aria-label={`Key ${key}`} onClick={() => {
+                    if (!sessionId) { setError("Dial the code first."); return; }
+                    step(key, "mo-cont");
+                  }}>{key}</button>
+                ))}
+              </div>
+            )}
           </div>
-          <form className="row" onSubmit={(e) => { e.preventDefault(); step(draft, sessionId ? "mo-cont" : "mo-init"); }}>
-            <input aria-label="USSD reply" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Amount or days" />
-            <button className="btn" type="submit">Send</button>
-          </form>
-          <button className="btn secondary" type="button" onClick={() => step(meta?.ussd_code || "*141#", "mo-init")}>Dial {meta?.ussd_code || "*141#"}</button>
-          {operation && <p className="small quiet">Last screen: {operation}</p>}
+          {channel === "ussd" ? (
+            <>
+              <form className="row" onSubmit={(e) => { e.preventDefault(); step(draft, sessionId ? "mo-cont" : "mo-init"); }}>
+                <input aria-label="USSD reply" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Amount, days or code" />
+                <button className="btn" type="submit">Send</button>
+              </form>
+              <button className="btn secondary" type="button" onClick={() => step(code, "mo-init")}>Dial {code}</button>
+            </>
+          ) : (
+            <form className="stack" onSubmit={sendSms}>
+              <label htmlFor="sms-body">Message to {shortcode}</label>
+              <input id="sms-body" value={smsDraft} onChange={(e) => setSmsDraft(e.target.value)} />
+              <button className="btn" type="submit">Send SMS</button>
+            </form>
+          )}
+          {operation && channel === "ussd" && (
+            <p className="small quiet">{operation === "mt-fin" ? "Session ended" : "Session is open"}</p>
+          )}
         </div>
         <section className="stack">
-          <h2>SMS inbox</h2>
-          {sms.length === 0 && <p className="quiet">No messages yet.</p>}
+          <h2>Messages on this server</h2>
+          {sms.length === 0 && (
+            <div className="empty">
+              <h2>Inbox is empty</h2>
+              <p>Send vnest from the handset, or invite a supplier from a tender. Replies land here because the phone uses the SMS callback.</p>
+            </div>
+          )}
           {sms.map((item) => (
-            <article className="card" key={item.id}>
-              <p className="small quiet">{item.direction.toUpperCase()} · {item.msisdn} · {item.encoding || "text"} · {item.parts} part · {item.status_code}</p>
+            <article className="paper" key={item.id}>
+              <p className="small quiet">{item.direction === "mo" ? "Received" : "Sent"} {item.msisdn} {item.encoding || "text"} {item.parts} part {item.status_code}</p>
               <p className="sms" lang={item.encoding === "ucs2" ? "bn" : "en"}>{item.body}</p>
             </article>
           ))}
@@ -924,8 +1036,8 @@ function Status({ tender }) {
   if (tender.boosted) return <span className="pill accent">Featured</span>;
   if (tender.status === "completed") return <span className="pill ok">Completed</span>;
   if (tender.status === "awarded") return <span className="pill ok">Awarded</span>;
-  if (tender.status === "closed") return <span className="pill accent">Closed</span>;
-  if (tender.sealed) return <span className="pill">Sealed</span>;
+  if (tender.status === "closed") return <span className="pill">Closed</span>;
+  if (tender.sealed) return <span className="pill seal">Sealed</span>;
   return <span className="pill">{tender.status}</span>;
 }
 
@@ -935,7 +1047,7 @@ function Badges({ vendor }) {
       {vendor.badge_text && <span className="pill ok">{vendor.badge_text}</span>}
       {!vendor.badge_text && vendor.badge_trade === "verified" && <span className="pill ok">Trade licence reviewed by our team</span>}
       {!vendor.badge_text && vendor.badge_trade === "pending" && <span className="pill">Trade licence pending</span>}
-      {vendor.badge_phone && <span className="pill accent">Phone confirmed by OTP</span>}
+      {vendor.badge_phone && <span className="pill">Phone confirmed by OTP</span>}
     </span>
   );
 }

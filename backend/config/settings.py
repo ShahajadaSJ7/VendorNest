@@ -109,15 +109,25 @@ REST_FRAMEWORK = {
 APPLINK_MODE = os.environ.get("APPLINK_MODE", "mock")
 APPLINK_APP_ID = os.environ.get("APPLINK_APP_ID", "APP_DEMO")
 APPLINK_PASSWORD = os.environ.get("APPLINK_PASSWORD", "")
+# One URL per provisioned service. Empty means that API is off: the client
+# refuses the call instead of guessing a host (which would come back as E1309).
 APPLINK_SMS_SEND_URL = os.environ.get("APPLINK_SMS_SEND_URL", "")
 APPLINK_USSD_SEND_URL = os.environ.get("APPLINK_USSD_SEND_URL", "")
 APPLINK_SUBSCRIPTION_SEND_URL = os.environ.get("APPLINK_SUBSCRIPTION_SEND_URL", "")
+APPLINK_SUBSCRIPTION_QUERY_BASE_URL = os.environ.get("APPLINK_SUBSCRIPTION_QUERY_BASE_URL", "")
+APPLINK_SUBSCRIPTION_CHARGING_INFO_URL = os.environ.get("APPLINK_SUBSCRIPTION_CHARGING_INFO_URL", "")
+APPLINK_OTP_REQUEST_URL = os.environ.get("APPLINK_OTP_REQUEST_URL", "")
+APPLINK_OTP_VERIFY_URL = os.environ.get("APPLINK_OTP_VERIFY_URL", "")
 APPLINK_CAAS_DEBIT_URL = os.environ.get("APPLINK_CAAS_DEBIT_URL", "")
 APPLINK_CAAS_OTP_VERIFY_URL = os.environ.get("APPLINK_CAAS_OTP_VERIFY_URL", "")
-# Optional provisioned alias. Empty means the field is omitted (avoids E1331).
-APPLINK_SMS_SOURCE = os.environ.get("APPLINK_SMS_SOURCE", "")
-# Sample code from the Applink USSD reference. Not a VendorNest short code.
-APPLINK_USSD_CODE = os.environ.get("APPLINK_USSD_CODE", "*141#")
+APPLINK_CAAS_BALANCE_URL = os.environ.get("APPLINK_CAAS_BALANCE_URL", "")
+# Provisioned alias for VendrNest. 21213 is the SMS shortcode. Omit the field
+# only when this is empty — an unprovisioned value fails with E1331.
+APPLINK_SMS_SOURCE = os.environ.get("APPLINK_SMS_SOURCE", "21213")
+APPLINK_SMS_SHORTCODE = os.environ.get("APPLINK_SMS_SHORTCODE", "21213")
+APPLINK_SMS_KEYWORD = os.environ.get("APPLINK_SMS_KEYWORD", "vnest")
+# Users dial *213*847# (service code 213, keyword 847).
+APPLINK_USSD_CODE = os.environ.get("APPLINK_USSD_CODE", "*213*847#")
 APPLINK_WHITELIST = [
     p.strip() for p in os.environ.get("APPLINK_WHITELIST", "").split(",") if p.strip()
 ]

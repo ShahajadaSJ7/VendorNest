@@ -26,7 +26,7 @@ test("sealed bid, statement, award, plan and waiver", async ({ page }) => {
   await expect(page.getByText("Charge settled")).toBeVisible();
   await expect(page.getByText("84500")).toHaveCount(0);
 
-  await page.getByRole("link", { name: "Simulator" }).click();
+  await page.getByRole("link", { name: "Phone" }).click();
   await page.locator("#handset").fill("01911000002");
   await page.getByRole("button", { name: /Dial/ }).click();
   await expect(page.getByRole("log")).toContainText("VendorNest");

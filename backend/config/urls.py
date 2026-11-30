@@ -41,6 +41,7 @@ from marketplace.views import (
     ComparisonPdfView,
     CompleteView,
     FeaturedBoostView,
+    DashboardView,
     HealthView,
     RateView,
     VerifiedReachView,
@@ -54,6 +55,7 @@ from marketplace.views import (
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/health/", HealthView.as_view()),
+    path("api/desk/", DashboardView.as_view()),
     path("api/auth/login/", LoginView.as_view()),
     path("api/auth/otp/", OtpLoginView.as_view()),
     path("api/auth/me/", MeView.as_view()),

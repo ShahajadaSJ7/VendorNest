@@ -1,143 +1,161 @@
 # VendorNest
 
-Sealed-bid tendering for Bangladeshi SMEs. A buyer posts a tender on the web, invites vendors by SMS, and opens every bid at the same deadline. A vendor can bid from a feature phone over USSD. Seller plans use a recorded consent and Applink’s two-step mobile-account charge.
+VendorNest is a sealed-bid tender desk for Bangladeshi SMEs. A buyer posts a tender on the web. Suppliers bid on the web, by texting `vnest` to **21213**, or by dialing **\*213\*847#**. Prices stay hidden until the deadline. The phone company side is Applink (hSenid Mobile, on Banglalink).
 
-The product name is VendorNest. It replaces the working names Kajer Dak, Tendaak and BidMart.
+You can run the whole demo on a Windows laptop. Mock mode does not call Applink and does not need an API key.
 
-## Run
+## Run it on Windows
 
-```bash
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and leave it running. Install [Git](https://git-scm.com/download/win) if `git` is not already in PowerShell.
+2. Open PowerShell and clone the project:
+
+```powershell
+git clone https://github.com/ShahajadaSJ7/VendorNest.git
+cd VendorNest
 docker compose up --build
 ```
 
-- Web: http://127.0.0.1:43123
-- API: http://127.0.0.1:8741/api/health/
-- Postgres: `127.0.0.1:54329` (user, password and database `vendornest`)
+The first start downloads images, migrates Postgres, and loads the demo. Leave that window open.
 
-The stack uses the host network so those ports are the processes themselves, not a second mapping.
+3. In a browser open:
 
-The first start migrates the database and loads the demo. Applink is in **mock** mode, so nothing calls `api.applink.com.bd`.
+- Site: http://127.0.0.1:43123
+- API health: http://127.0.0.1:8741/api/health/
+- Postgres, if you want a client: host `127.0.0.1`, port `54329`, database `vendornest`, user `vendornest`, password `vendornest`
 
-Stop it with `docker compose down`. Add `-v` to drop the database volume.
+4. Stop it with Ctrl+C, then:
 
-### Demo seats
+```powershell
+docker compose down
+```
 
-Password `demo1234`.
+`docker compose down -v` also deletes the database volume.
 
-| Phone | Who |
-| --- | --- |
-Password is not used. In mock mode the sandbox signing code is `123456`.
+`docker compose up --build` works from a clean clone. You do not need a `.env` file until you leave mock mode.
+
+## Sign in
+
+Password for every demo seat is `demo1234`. The sandbox signing code is `123456`. On the sign-in page, **Send code** fills the code in mock mode. **Continue with password** uses `demo1234`.
 
 | Phone | Who |
 | --- | --- |
 | 01911000001 | Nasrin School Group, buyer |
-| 01911000002 | Rafiq Tailors, seller, trade licence reviewed |
-| 01911000003 | Mitu Press, seller |
-| 01911000004 | Hasan Packaging, seller, referral code HASAN |
-| 01911000009 | VendorNest desk, staff |
+| 01911000002 | Rafiq Tailors, supplier, trade licence reviewed |
+| 01911000003 | Mitu Press, supplier |
+| 01911000004 | Hasan Packaging, supplier |
+| 01911000009 | VendorNest desk, admin (`8801911000009`) |
+| 01911000011 | Chattogram Coaching, second buyer |
+| 01911000012 | Sylhet Print House, supplier |
 
-These numbers are Banglalink (`019`), so SMS uses the Applink adapter. A Grameenphone number is logged as "would send via bulk SMS" and is not sent.
+Open **Desk** after you sign in. The counts, the monthly chart and the spend figure are added up from the database, not typed in by hand.
 
-`T104` is 2,000 school shirts and stays open for about eight minutes. `T098` is already closed, with two bids, for the comparative statement. `P201`–`P204` are seeded public notices with a source and no bidding.
+`T104` (2,000 school shirts) stays open for about eight minutes so you can place a sealed bid. `T098` is already closed, with two prices, so you can compare and award. Older tenders `H241`–`H246` are there so the charts are not empty.
 
-Seller plans are Free (৳0, 2 alerts a week), Pro (৳30) and Pro+ (৳99). Each paid figure is labelled a pilot price.
+## The phone
 
-### Five-minute walkthrough
+Open **Phone** while you are signed in. It is a handset, not a separate demo server.
 
-1. Sign in as Rahim. Open **MS rod, VN-1042** and send the SMS invite. The Bangla text lands in the simulator inbox as one UCS-2 part.
-2. Open **Simulator**. Set the handset to `01711000002` and dial `*141#`. Open the tender, enter an amount and the days, and seal the bid. The screen is plain ASCII.
-3. Return to MS rod. The bid is counted. The amount is not shown.
-4. Open **Cement, VN-1038**. Both prices and the badges are visible. Download the comparative statement.
-5. Award a vendor and download the work order.
-6. Sign in as Nusrat. On **Seller plans**, tick the consent line (amount, BDT, monthly), continue, and enter OTP `123456`. `P1003` means the OTP was sent and nothing has been charged. The plan turns on only after the mock charging notification.
-7. Sign in as Hasan. Request a **client waiver** for `01711000001`. Sign back in as Rahim and approve it. No charge is sent.
+- SMS: the message is posted to the same handler as `POST /api/applink/sms/receive/`. Text `vnest` and the reply is the welcome, with `*213*847#`. Text `vnest tenders` for open codes, `vnest YES` to turn alerts on (no charge), `STOP vnest` to stop.
+- USSD: **Dial \*213\*847#** posts to the same handler as `POST /api/applink/ussd/receive/`. Then 1 browse tenders, 2 place a sealed bid, 3 my bids, 4 subscription. Subscription on USSD does not take money. A paid seller plan is confirmed on the web, where the amount is shown first.
 
-`VN-1042` stays open for about eight minutes after startup. The scheduler then opens it on its own. Restarting the stack moves that deadline forward again if the tender is still open. An awarded tender is left as it is.
+The handset is switched off when `APPLINK_MODE=live`, so the demo cannot pretend to be the carrier.
 
-## Environment
+## Live Applink
 
-Mock mode needs no secrets. For a real Applink application, copy `.env.example` and export the variables before `docker compose up`. Credentials are read from the environment. They are not in source, and the browser bundle has no `VITE_` secret.
+The real application is approved for testing. Put the application id and the API key only in `backend/.env`. That file is gitignored.
 
-| Variable | Purpose |
+```powershell
+copy backend\.env.example backend\.env
+notepad backend\.env
+```
+
+Set `APPLINK_APP_ID` and `APPLINK_PASSWORD`. For a first live check use `APPLINK_MODE=limited` and put your test number in `APPLINK_WHITELIST`. The URLs in the example already point at `https://api.applink.com.bd`, which is the production host (Applink does not publish a second public sandbox host).
+
+Start with that file:
+
+```powershell
+docker compose --env-file backend/.env up --build
+```
+
+Check the key from your own PC or from the server, without charging anyone:
+
+```powershell
+python scripts\live_smoke_test.py
+```
+
+The script calls subscriber base size, then sends one SMS to `8801911000009`. It does not call CaaS direct debit. It prints `statusCode` and `statusDetail`. It does not print the API key.
+
+What the codes usually mean:
+
+| statusCode | What to do |
 | --- | --- |
-| `APPLINK_MODE` | `mock` (default), `limited`, or `live` |
-| `APPLINK_APP_ID` | Application id from the Applink portal |
-| `APPLINK_PASSWORD` | API key emailed when the application is approved |
-| `APPLINK_SMS_SEND_URL` | Set only if SMS is provisioned |
-| `APPLINK_USSD_SEND_URL` | Set only if USSD is provisioned |
-| `APPLINK_SUBSCRIPTION_SEND_URL` | Register and unregister |
-| `APPLINK_CAAS_DEBIT_URL` | `POST /caas/direct/debit` — sends the OTP, does not take the money |
-| `APPLINK_CAAS_OTP_VERIFY_URL` | `POST /caas/otp/verify` — the money moves here |
-| `APPLINK_SMS_SOURCE` | Optional provisioned sender alias. Leave empty to use Applink’s default |
-| `APPLINK_USSD_CODE` | Shown on menus and SMS. Default `*141#` is the sample from the Applink docs |
-| `APPLINK_WHITELIST` | Numbers allowed when mode is `limited` |
-| `APPLINK_CALLBACK_IPS` | Source IPs allowed to post callbacks. Empty does not enforce a list |
-| `DEMO_OTP` | Mock mode only. Default `123456` |
-| `DJANGO_SECRET_KEY` | Set a real value on the VPS |
+| S1000 | That call worked. For an SMS, also read each destination's statusCode. |
+| E1303 | This machine's public IP is not in the portal. The provisioned host is `37.111.200.207`. Run the script on that server, or add the printed `egress_ip` in the portal. |
+| E1313 | Application id or API key was rejected, or the app is not active. |
+| E1343 | That mobile number is not whitelisted. Limited Production only allows numbers you add in the portal. |
+| E1331 | `APPLINK_SMS_SOURCE` is not a provisioned alias. Use `21213` or leave it empty. |
+| P1003 | You should not see this from the smoke script. It means a CaaS OTP was sent and the money has not moved. Do not call debit again to retry. |
 
-An unset service URL means that API is not enabled. The client refuses the call instead of inventing a host.
+CaaS charging is two steps. `POST /caas/direct/debit` only sends an OTP (`P1003`). `POST /caas/otp/verify` is where the money moves, and the charging notification is the final answer. Never start a second debit to retry a wrong OTP.
 
-## What is mocked
+## Deploy on an Oracle Cloud Always Free VM
 
-With `APPLINK_MODE=mock`:
+Applink only accepts API calls from the IP you provision. The host already recorded for this app is **37.111.200.207**. A new VM has a different address until you put that address in the portal (or you point DNS at a VM that already uses 37.111.200.207).
 
-- SMS send, USSD send, subscription register/unregister, CaaS debit and CaaS OTP verify return the published status shapes and do not leave the machine.
-- CaaS debit returns `P1003` and a `requestCorrelator`. The plan is not active.
-- OTP `123456` verifies. Any other OTP is `E1850`. The hint is shown only in mock mode.
-- After a successful verify, the app delivers a charging notification through the same settlement function the live callback uses. `paidAmount` must match the plan price.
-- The USSD/SMS simulator page is on. It is disabled when mode is `live`.
-- `limited` mode is not fully mocked: numbers outside `APPLINK_WHITELIST` are refused locally with `E1343` and are not sent. Numbers on the list are sent to the configured URLs.
+1. Create an Always Free Ampere or AMD VM in Oracle Cloud, Ubuntu 22.04 or 24.04. Give it a reserved public IP.
+2. In the subnet security list, and in the VM firewall (`iptables` or `ufw`), allow TCP **43123** (site) and **8741** (API). Applink must be able to reach port 8741.
+3. On the VM:
 
-Live callbacks, when you register them, are:
+```bash
+sudo apt-get update
+sudo apt-get install -y docker.io docker-compose-v2 git python3
+sudo usermod -aG docker "$USER"
+```
 
-- `POST /api/applink/ussd/receive/`
-- `POST /api/applink/sms/receive/`
-- `POST /api/applink/sms/report/`
-- `POST /api/applink/subscription/notify/`
-- `POST /api/applink/caas/charging-notification/`
+Log out and back in so the docker group applies. Then:
 
-Each one answers `{"statusCode":"S1000","statusDetail":"Success"}` and dedupes. The USSD screen is a separate `POST /ussd/send`, not the acknowledgement body. USSD sessions are rows with a two-minute TTL. Charging is refused inside a USSD session.
+```bash
+git clone https://github.com/ShahajadaSJ7/VendorNest.git
+cd VendorNest
+cp backend/.env.example backend/.env
+nano backend/.env
+```
 
-Bangla SMS is UCS-2 (70 characters, then 67 per extra part). Applink does not publish a UCS-2 encoding value (`0`, `240`, `245` only), so those messages omit `encoding`. That choice is unverified against a live send.
+In `backend/.env` set a long `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `APPLINK_MODE=live` (or `limited`), the application id, and the API key. Then:
+
+```bash
+docker compose --env-file backend/.env up -d --build
+python3 scripts/live_smoke_test.py
+```
+
+4. In the Applink portal, set the allowed host to this VM's egress IP (`curl -4 https://api.ipify.org` on the VM) if it is not already `37.111.200.207`.
+5. Whitelist each test MSISDN while the app is in Limited Production.
+6. Set the callback URLs below. Use the trailing slash. Applink must use a public address, not `localhost`.
+
+Replace `<host>` with the VM's public IP:
+
+- http://\<host\>:8741/api/applink/ussd/receive/
+- http://\<host\>:8741/api/applink/sms/receive/
+- http://\<host\>:8741/api/applink/sms/report/
+- http://\<host\>:8741/api/applink/subscription/notify/
+- http://\<host\>:8741/api/applink/caas/charging-notification/
+
+The site for people is http://\<host\>:43123
+
+If the portal refuses an `http://` callback, put a reverse proxy with a certificate in front of port 8741 and register the `https://` URL with the same path. The Django routes do not change.
 
 ## Tests
 
-Backend, from `backend/` with `USE_SQLITE=1` (pytest sets this itself when launched under pytest):
+From `backend/`, with Python 3.12:
 
-```bash
+```powershell
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/pytest
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\pytest
 ```
 
-Web, against a running stack:
+On macOS or Linux the executables are `.venv/bin/pip` and `.venv/bin/pytest`. Tests use SQLite and never call Applink.
 
-```bash
-cd frontend
-npm install
-npx playwright install chromium
-npx playwright test
-```
+## What the product does not do
 
-## VPS
-
-Applink rejects calls from an IP that is not on the application’s list (`E1303`). Use a static-IP VPS.
-
-1. Point DNS at the VPS and terminate TLS in front of the stack (Caddy or nginx). Callback URLs must be HTTPS with a complete certificate chain. Register the five paths above in the Applink portal before you depend on them.
-2. Set `APPLINK_MODE=limited` until the numbers you test with are whitelisted in the portal (`E1343` otherwise). Then `live` if the application is fully approved.
-3. Set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, and `ALLOWED_HOSTS` to the hostname.
-4. Find the egress address with `curl -4 https://api.ipify.org` **on the VPS** and add it in the portal.
-5. Ask `support@applink.com.bd` for the current callback source IPs and set `APPLINK_CALLBACK_IPS`.
-6. Do not put the password in an image, a log, or a `VITE_` variable. `docker compose` reads a root `.env` for interpolation; keep that file on the server only.
-7. `docker compose up -d --build`. The scheduler container opens tenders whose deadline has passed. Celery and Redis are not part of this version.
-
-## Layout
-
-- `backend/` — Django and Django REST framework. Apps: `accounts`, `marketplace`, `gateway`, `billing`.
-- `frontend/` — React (Vite).
-- `docs/` — spec, assumptions, and the canonical context note.
-- `.agents/vendor/Applink-as-a-Skill/` — the Applink contract, gitignored. Install with `sh .agents/install-skills.sh`.
-
-## Font
-
-Bangla on the web and in the PDFs uses Hind Siliguri (Indian Type Foundry, SIL Open Font License). The licence is in `backend/assets/fonts/OFL.txt`. Latin text falls back to the system UI stack.
+Contract payments stay off the platform. Applink subscription and CaaS fees are the revenue. The browser never calls Applink. Credentials are read from the environment only.
